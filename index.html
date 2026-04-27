@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afyanalytics Handshake Integration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="hero card">
+      <h1>Afyanalytics External Handshake</h1>
+      <p>Two-step authentication flow: initiate handshake, then complete with token before expiry.</p>
+      <div id="banner" class="banner info">Ready</div>
+    </section>
+
+    <section class="card">
+      <h2>Platform Configuration</h2>
+      <div class="grid two">
+        <div>
+          <label>API Base URL</label>
+          <output id="apiBaseUrl">-</output>
+        </div>
+        <div>
+          <label>Platform Name</label>
+          <output id="platformName">-</output>
+        </div>
+        <div>
+          <label>Platform Key</label>
+          <output id="platformKey">-</output>
+        </div>
+        <div>
+          <label>Runtime Status</label>
+          <output id="runtimeStatus">-</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Step 1: Initiate Handshake</h2>
+      <form id="initiateForm">
+        <div class="grid two">
+          <div>
+            <label for="callbackUrl">Callback URL</label>
+            <input id="callbackUrl" name="callback_url" type="url" required>
+          </div>
+          <div class="actions">
+            <button id="initiateBtn" type="submit">Initiate Handshake</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Handshake State</h2>
+      <div class="grid two">
+        <div>
+          <label>Handshake Token</label>
+          <output id="handshakeToken">-</output>
+        </div>
+        <div>
+          <label>Expires At</label>
+          <output id="handshakeExpiresAt">-</output>
+        </div>
+        <div>
+          <label>Expires In</label>
+          <output id="handshakeExpiresIn">-</output>
+        </div>
+        <div>
+          <label>Countdown</label>
+          <output id="countdown">-</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Step 2: Complete Handshake</h2>
+      <form id="completeForm">
+        <div class="grid two">
+          <div>
+            <label for="completeToken">Handshake Token</label>
+            <input id="completeToken" name="handshake_token" type="text" required>
+          </div>
+          <div class="actions">
+            <button id="completeBtn" type="submit">Complete Handshake</button>
+            <button id="clearBtn" type="button" class="ghost">Clear</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Access Token Result</h2>
+      <div class="grid two">
+        <div>
+          <label>Access Token</label>
+          <output id="accessToken">-</output>
+        </div>
+        <div>
+          <label>Refresh Token</label>
+          <output id="refreshToken">-</output>
+        </div>
+        <div>
+          <label>Token Type</label>
+          <output id="tokenType">-</output>
+        </div>
+        <div>
+          <label>Access Token Expires At</label>
+          <output id="accessExpiresAt">-</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Protected Resource Verification</h2>
+      <p class="hint">This endpoint enforces Bearer access token authentication.</p>
+      <div class="actions">
+        <button id="verifyProtectedBtn" type="button">Verify Protected Resource</button>
+      </div>
+      <div class="grid two">
+        <div>
+          <label>Verification Status</label>
+          <output id="protectedStatus">-</output>
+        </div>
+      </div>
+      <pre id="protectedOutput"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Request and Response Log</h2>
+      <pre id="logOutput"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

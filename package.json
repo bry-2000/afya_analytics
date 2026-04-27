@@ -1,0 +1,10 @@
+{
+  "name": "afyanalytics-handshake-integration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "External platform integration demo for Afyanalytics handshake authentication flow",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}
